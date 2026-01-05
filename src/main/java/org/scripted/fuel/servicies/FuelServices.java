@@ -1,5 +1,7 @@
 package org.scripted.fuel.servicies;
 
+import jakarta.validation.Valid;
+import org.scripted.fuel.dtos.requests.FuelRequest;
 import org.scripted.fuel.exceptions.FuelTypeException;
 import org.scripted.fuel.data.models.Fuel;
 import org.scripted.fuel.data.repositories.FuelRepository;
@@ -15,10 +17,20 @@ public class FuelServices {
  @Autowired
  private TransactionRepository transactionRepository;
 
- public Fuel addFuel(Fuel fuel) {
-     boolean fuelNameExists = fuelRepository.existsByFuelType(fuel.getFuelType());
+ public Fuel addFuel(FuelRequest requests) {
+     boolean fuelNameExists = fuelRepository.existsByFuelType(requests.getFuelType());
      if (fuelNameExists) throw new FuelTypeException("Fuel type already exists");
-     return fuelRepository.save(fuel);
+     Fuel fuels = new Fuel();
+     fuels.setFuelType(requests.getFuelType());
+     fuels.setQuantity(requests.getQuantity());
+     fuels.setPrice(requests.getPrice());
+     return fuelRepository.save(fuels);
  }
 
+
+    public Fuel getAvailableFuel(@Valid FuelRequest fuelRequest) {
+     return fuelRepository.findByFuelType(fuelRequest.getFuelType());
+     
+    }
+}
 }
