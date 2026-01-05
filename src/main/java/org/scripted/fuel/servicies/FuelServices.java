@@ -37,7 +37,16 @@ public class FuelServices {
     }
 
     public Fuel updateFuel(@Valid FuelRequest fuelRequest) {
+     Fuel existingFuel = fuelRepository.findByFuelType(fuelRequest.getFuelType());
+     if  (existingFuel == null) {
+         throw new FuelTypeException("Fuel type not found");
+     }
+         existingFuel.setQuantity(fuelRequest.getQuantity());
+         existingFuel.setPrice(fuelRequest.getPrice());
+
+     return fuelRepository.save(existingFuel);
 
     }
+
 }
 
