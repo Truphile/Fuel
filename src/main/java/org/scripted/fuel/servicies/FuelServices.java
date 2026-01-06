@@ -48,5 +48,21 @@ public class FuelServices {
 
     }
 
+    public Fuel restockFuel(@Valid FuelRequest fuelRequest) {
+     Fuel tankQuantity = fuelRepository.findByFuelType(fuelRequest.getFuelType());
+     if (tankQuantity == null) {
+         throw new FuelTypeException("Cannot restock fuel" + fuelRequest.getFuelType() + " because it does not exist");
+     }
+     double CurrentQuantity = tankQuantity.getQuantity();
+     double quantityToAdd = fuelRequest.getQuantity();
+     double newQuantity = CurrentQuantity + quantityToAdd;
+
+     tankQuantity.setQuantity((int) newQuantity);
+
+     return fuelRepository.save(tankQuantity);
+
+    }
+
+
 }
 
